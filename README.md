@@ -12,11 +12,21 @@
 - React Hook Form и Zod
 - Lucide React
 
-## Локальный запуск
+## Запуск всего проекта
+
+В каталоге [YAFD-Platform](https://github.com/flowdesk-platform/YAFD-Platform) выполните одну команду. Понадобятся Git, uv и запущенный Docker с Compose v2.
+
+```sh
+./flowdesk up
+```
+
+Скрипт скачает недостающие репозитории в соседние каталоги, подготовит окружение и запустит приложение на [localhost:3000](http://localhost:3000). Если вы уже работаете над клиентом, разместите его в каталоге `frontend` рядом с `platform`. Сборка использует текущие исходники. Для остановки выполните `./flowdesk stop` из `platform`.
+
+## Разработка интерфейса
 
 ```sh
 cd frontend
-npm install
+npm ci
 cp .env.example .env
 npm run dev
 ```
@@ -31,14 +41,7 @@ npm test
 npm run build
 ```
 
-## Docker
-
-```sh
-cd platform
-docker compose --profile frontend --env-file .demo/test.env up --build -d
-```
-
-Используйте файл окружения своего проекта и то же имя Compose-проекта, что и при первом запуске. Через Compose фронтенд использует внутренний gateway по адресу `gateway:8000`.
+Если Docker уже занимает порт 3000, остановите контейнер интерфейса командой `./flowdesk stop frontend` из каталога `platform`. Остальные сервисы продолжат работу.
 
 ## Интегрированные возможности
 
